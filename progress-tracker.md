@@ -138,7 +138,7 @@
 
 | Topic | Read | Explained | Configured | Quizzed | Lesson and pages | Coverage | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| OSPF basics: areas, LSAs, adjacency and cost | ☐ | ☐ | ☐ | ☐ | Firewall L5, p126–129; supplement p308–331 | Covered |  |
+| OSPF basics: areas, LSAs, adjacency and cost | ☐ | ☐ | ☐ | ☐ | Firewall L5, p126–129; supplement p308–331 | Covered | In progress, Dec 21, 2026. Done with Claude: neighbor states, DR and BDR election, router roles, LSA types 1 to 5. Still to do: area types, cost, network types. No stage ticked until the whole topic is done. |
 | OSPF filtering and redistribution | ☐ | ☐ | ☐ | ☐ | Firewall L5, p130–131 | Covered |  |
 | OSPF over IPsec | ☐ | ☐ | ☐ | ☐ | Firewall L5, p134 | Covered |  |
 | OSPF ECMP | ☐ | ☐ | ☐ | ☐ | Firewall L5, p133 | Covered |  |
