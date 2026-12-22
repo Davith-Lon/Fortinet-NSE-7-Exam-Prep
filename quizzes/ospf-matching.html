@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OSPF matching quiz</title>
+<meta name="claude:search" content="A matching quiz for OSPF study. You place the five LSA types and four router roles next to the right definitions, check the answers, read why each is right, and retry the ones you missed. Wording changes each round. White page with blue accents and a small topology of three colored areas. Similar to flashcards or a Quizlet match game.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Spectral:wght@500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d0e18);--ink:light-dark(#14110f,#f1f1f6);--soft:light-dark(#55555f,#b3b4c4);--line:light-dark(#c9cad3,#3b3d52);--blue:light-dark(#1d2bd8,#9aa4ff);--on:light-dark(#fff,#0d0e18);--tint:light-dark(#eceeff,#1c1f3d);--ok:light-dark(#0a6b3d,#7fe0ad);--no:light-dark(#b3201b,#ff9d97);
+--a1:light-dark(#dbeafe,#1b2f55);--a0:light-dark(#fdeeb5,#4a3a0c);--a2:light-dark(#d6f5e0,#143d27)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+main{max-width:900px;margin:auto;padding:28px 20px 56px}
+h1{font:600 clamp(32px,5vw,42px)/1.05 Spectral,Georgia,serif;margin:0 0 8px}
+p{margin:0 0 16px;max-width:66ch}
+svg{display:block;width:100%;height:auto;margin:0 0 24px}svg text{font:700 22px Inter,sans-serif;text-anchor:middle;fill:var(--ink)}svg .w{fill:var(--bg)}
+button{font:500 16px/1.3 Inter,system-ui,sans-serif;min-height:44px;padding:9px 16px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);cursor:pointer}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+.on,.go{background:var(--blue);border-color:var(--blue);color:var(--on)}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+#terms{position:sticky;top:0;background:var(--bg);padding:12px 0;margin:12px 0 4px;border-bottom:1.5px solid var(--line);z-index:1}
+ol{list-style:none;margin:0;padding:0}
+li button{display:grid;grid-template-columns:minmax(0,10.5em) minmax(0,1fr);gap:16px;align-items:center;width:100%;text-align:start;border:0;border-bottom:1.5px solid var(--line);border-radius:0;padding:14px 4px;font-weight:400}
+li button:not(:disabled):hover{background:var(--tint)}
+li button:disabled{opacity:1}
+b.slot{display:block;padding:8px 10px;border:1.5px dashed var(--line);border-radius:8px;text-align:center;font-weight:500;color:var(--soft)}
+b.full{border:1.5px solid var(--blue);color:var(--blue);background:var(--tint)}
+b.ok{border:1.5px solid var(--ok);color:var(--ok);background:none}b.no{border:1.5px solid var(--no);color:var(--no);background:none}
+.why{display:block;margin-top:6px;color:var(--soft);font-size:15px}.why strong{color:var(--ink)}
+#msg{font-size:18px;font-weight:700;margin:20px 0 14px;min-height:1.5em}
+@media(max-width:560px){li button{grid-template-columns:minmax(0,1fr);gap:8px}#terms{flex-wrap:nowrap;overflow-x:auto}#terms button{flex:none;padding:8px 12px}}
+</style></head><body><main>
+<h1>OSPF matching quiz</h1>
+<p>Pick a term, then pick the definition it belongs to. Pick a filled definition to empty it. The wording changes every round.</p>
+<svg viewBox="0 0 760 150" role="img" aria-label="FGT-1 is in area 1. FGT-2 joins area 1 and area 0. FGT-3 joins area 0 and area 2. FGT-4 is in area 2 and redistributes a static route.">
+<rect width="230" height="150" fill="var(--a1)"/><rect x="230" width="230" height="150" fill="var(--a0)"/><rect x="460" width="300" height="150" fill="var(--a2)"/>
+<text x="105" y="34">Area 1</text><text x="345" y="34">Area 0</text><text x="600" y="34">Area 2</text>
+<path d="M60 85H640" stroke="var(--ink)" stroke-width="4"/>
+<g fill="var(--ink)"><rect x="14" y="62" width="92" height="46" rx="6"/><rect x="184" y="62" width="92" height="46" rx="6"/><rect x="414" y="62" width="92" height="46" rx="6"/><rect x="594" y="62" width="92" height="46" rx="6"/></g>
+<text class="w" x="60" y="93">FGT-1</text><text class="w" x="230" y="93">FGT-2</text><text class="w" x="460" y="93">FGT-3</text><text class="w" x="640" y="93">FGT-4</text>
+<text x="622" y="138" style="font-size:18px;font-weight:500">redistributes a static route</text></svg>
+<div class="row" id="sets"></div>
+<div class="row" id="terms"></div>
+<ol id="defs"></ol>
+<div id="msg" role="status"></div>
+<div class="row"><button id="check" class="go">Check answers</button><button id="retry">Retry missed</button><button id="fresh">New round</button></div>
+</main><script>{
+const T=[
+{t:'Type 1, router',k:'l',w:'Every router creates one for its own links, and it stays inside the area.',d:['Lists one router’s own links and their costs. Never leaves the area.','Every router in the area creates one of these.','The ASBR sets the E-bit in this entry to announce itself inside its own area.']},
+{t:'Type 2, network',k:'l',w:'The designated router creates it for the Ethernet segment it leads.',d:['Lists all the routers attached to one shared Ethernet segment.','Only a designated router (DR) creates this entry.','An area made up only of point-to-point links has none of these.']},
+{t:'Type 3, summary',k:'l',w:'It carries subnets between areas, and each ABR builds its own copy.',d:['Tells one area about a subnet that belongs to another area.','How FGT-1 learns about the subnet between FGT-3 and FGT-4.','Rebuilt at every ABR, and it describes a subnet.']},
+{t:'Type 4, ASBR summary',k:'l',w:'It points to the ASBR itself, not to a subnet. Each ABR builds its own copy.',d:['Tells an area how to reach an ASBR that sits in another area.','Rebuilt at every ABR, and it describes a router.','Without this, FGT-1 knows the static route exists but can’t find the way to FGT-4.']},
+{t:'Type 5, external',k:'l',w:'The ASBR creates it, and it crosses regular areas unchanged.',d:['Describes a network that comes from outside OSPF.','Crosses regular areas unchanged, still naming the router that created it.','How the static route appears in FGT-1’s database.']},
+{t:'Internal router',k:'r',w:'Every interface is in the same area, so it needs only one LSDB.',d:['All of its interfaces are in the same area.','The only role that FGT-1 holds.','Never keeps more than one LSDB, because it touches a single area.']},
+{t:'Backbone router',k:'r',w:'One interface in area 0 is enough.',d:['Has at least one interface in area 0.','A router whose only interface is in area 0 holds this role. One in area 5 doesn’t.','The role you gain by connecting any port to area 0.']},
+{t:'ABR',k:'r',w:'An area border router joins areas, so it keeps one LSDB for each.',d:['Has interfaces in more than one area.','Keeps a separate LSDB for each area it connects.','Creates the type 3 and type 4 entries.']},
+{t:'ASBR',k:'r',w:'An autonomous system boundary router brings outside routes into OSPF.',d:['Brings routes from outside OSPF into it.','The role a router takes on when it redistributes a static or BGP route.','Creates the type 5 entries.']}];
+const S=[['l','LSA types'],['r','Router roles'],['lr','Both']],$=i=>document.getElementById(i);
+const mix=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+let s;
+const round=(set,ids)=>{ids=ids||T.map((_,i)=>i).filter(i=>set.includes(T[i].k));const old=s?.v||{};
+ const v={...old};ids.forEach(i=>{const n=T[i].d.length;v[i]=old[i]===undefined?Math.random()*n|0:(old[i]+1+(Math.random()*(n-1)|0))%n});
+ s={set,terms:[...ids].sort((a,b)=>a-b),defs:mix(ids),v,put:{},sel:null,done:false}};
+const missed=()=>s.defs.filter(d=>s.put[d]!==d);
+const draw=()=>{const used=Object.values(s.put),full=used.length===s.defs.length;
+ $('sets').innerHTML=S.map(([k,n])=>`<button id="set-${k}" data-s="${k}" class="${k===s.set?'on':''}" aria-pressed="${k===s.set}">${n}</button>`).join('');
+ $('terms').hidden=s.done;$('terms').style.display=s.done?'none':'';
+ $('terms').innerHTML=s.terms.map(i=>`<button id="term-${i}" data-t="${i}" class="${s.sel===i?'on':''}" aria-pressed="${s.sel===i}" ${used.includes(i)?'disabled':''}>${T[i].t}</button>`).join('');
+ $('defs').innerHTML=s.defs.map(d=>{const p=s.put[d],has=p!==undefined,ok=p===d;
+  return `<li><button id="def-${d}" data-d="${d}" ${s.done?'disabled':''}><b class="slot ${s.done?(ok?'ok':'no'):has?'full':''}">${has?T[p].t:'Choose a term'}</b><span>${T[d].d[s.v[d]]}${s.done?`<span class="why"><strong>${ok?'Correct.':'It’s '+T[d].t+'.'}</strong> ${T[d].w}</span>`:''}</span></button></li>`}).join('');
+ const m=s.done?missed():[];
+ $('msg').textContent=s.done?(m.length?`${s.defs.length-m.length} of ${s.defs.length} right. Missed: ${m.map(i=>T[i].t).join('; ')}`:`All ${s.defs.length} right.`):`${used.length} of ${s.defs.length} placed`;
+ $('check').hidden=s.done;$('check').disabled=!full;$('retry').hidden=!m.length};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const id=b.id,x=b.dataset;
+ if(x.s)round(x.s);
+ else if(x.t)s.sel=s.sel===+x.t?null:+x.t;
+ else if(x.d){const d=+x.d;if(s.sel!==null){s.put[d]=s.sel;s.sel=null}else delete s.put[d]}
+ else if(id==='check')s.done=true;
+ else if(id==='retry')round(s.set,missed());
+ else if(id==='fresh')round(s.set);
+ draw();$(id)?.focus({preventScroll:true});if(id==='retry'||id==='fresh')$('sets').scrollIntoView({block:'start'})});
+const start=d=>{if(d?.s)s=d.s;else round('l');draw()};
+const h=window.claude?.hot;h?.snapshot?.(()=>({s}));h?.ready?h.ready(start):start(h?.data);
+}</script></body></html>
